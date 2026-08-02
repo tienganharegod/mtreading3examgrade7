@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Practice Test - Hobbies & Elvis Presley | Ms Lê Hằng English</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff758c;
+            --primary-dark: #ff4757;
+            --secondary: #ffb199;
+            --bg-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #feada6 100%);
+            --correct: #00D26A;
+            --wrong: #FF4757;
+            --highlight: #E8D5FF;
+            --highlight-text: #2D0C57;
+            --text-main: #2D3436;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+            user-select: text;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.3) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.3) 0%, transparent 20%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ctext x='10' y='30' font-size='20'%3E🎸%3C/text%3E%3Ctext x='50' y='70' font-size='20'%3E🎵%3C/text%3E%3Ctext x='70' y='30' font-size='20'%3E⭐%3C/text%3E%3C/svg%3E");
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Top Header */
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            z-index: 100;
+            border-bottom: 3px solid #ff758c;
+        }
+
+        .author-tag {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #d63031;
+            background: #ffeaa7;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 2px solid #fdcb6e;
+        }
+
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timer-btn {
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #d63031;
+            transition: all 0.2s;
+        }
+
+        .timer-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #d63031;
+        }
+
+        .timer-display {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #2d3436;
+            background: #fff;
+            padding: 5px 15px;
+            border-radius: 10px;
+            border: 2px solid #dfe6e9;
+        }
+
+        .progress-bar-container {
+            width: 180px;
+            height: 16px;
+            background: #dfe6e9;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #b2bec3;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00b894, #00cec9);
+            transition: width 0.3s;
+        }
+
+        /* Split Screen Layout */
+        .main-container {
+            display: flex;
+            flex: 1;
+            height: calc(100vh - 65px);
+            overflow: hidden;
+            padding: 15px;
+            gap: 15px;
+        }
+
+        .pane {
+            flex: 1;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 4px solid #ffffff;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #dfe6e9;
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: #f1f2f6;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-weight: 800;
+            cursor: pointer;
+            color: #636e72;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: #ff758c;
+            color: white;
+            box-shadow: 0 3px 0 #d63031;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Passage Styles */
+        .passage-title {
+            color: #d63031;
+            font-size: 1.3rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-align: center;
+            text-shadow: 1px 1px 0px #ffeaa7;
+        }
+
+        .paragraph {
+            margin-bottom: 20px;
+            line-height: 1.75;
+            font-size: 1.05rem;
+            background: #fff;
+            padding: 16px;
+            border-radius: 12px;
+            border-left: 5px solid #ff758c;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            transition: background 0.5s;
+        }
+
+        .translate-btn {
+            display: inline-block;
+            margin-top: 10px;
+            background: #74b9ff;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .translate-btn:hover { background: #0984e3; }
+
+        .translation-text {
+            display: none;
+            margin-top: 10px;
+            padding: 12px;
+            background: #e1f5fe;
+            border-radius: 8px;
+            font-style: italic;
+            color: #0277bd;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Highlight feature */
+        ::selection {
+            background-color: var(--highlight);
+            color: var(--highlight-text);
+        }
+
+        .highlighted {
+            background-color: var(--highlight);
+            color: var(--highlight-text);
+            border-radius: 3px;
+            padding: 0 3px;
+            font-weight: 700;
+        }
+
+        /* Glossary Table */
+        .glossary-section {
+            margin-top: 25px;
+            background: #fff;
+            padding: 18px;
+            border-radius: 15px;
+            border: 2px dashed #ff758c;
+        }
+
+        .glossary-title {
+            font-weight: 900;
+            color: #e84393;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .glossary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .glossary-table th, .glossary-table td {
+            border: 1px solid #ffeaa7;
+            padding: 6px 8px;
+            text-align: left;
+        }
+
+        .glossary-table th {
+            background: #ffeaa7;
+            color: #d63031;
+            font-weight: 800;
+        }
+
+        .glossary-table tr:nth-child(even) {
+            background: #fffcf0;
+        }
+
+        /* Exercises Styles */
+        .question-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 2px solid #ffeaa7;
+            transition: transform 0.2s;
+        }
+
+        .question-title {
+            font-weight: 800;
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+            color: #2d3436;
+            line-height: 1.5;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: #f8f9fa;
+            border: 2px solid #dfe6e9;
+            padding: 10px 14px;
+            border-radius: 12px;
+            text-align: left;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #b2bec3;
+            transition: all 0.15s;
+            font-size: 0.95rem;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            transform: scale(1.01);
+            background: #ffeaa7;
+        }
+
+        .option-btn.correct {
+            background: var(--correct) !important;
+            color: white !important;
+            border-color: #00b894 !important;
+            box-shadow: 0 4px 0 #00875a !important;
+        }
+
+        .option-btn.wrong {
+            background: var(--wrong) !important;
+            color: white !important;
+            border-color: #d63031 !important;
+            box-shadow: 0 4px 0 #b21f1f !important;
+            animation: shake 0.3s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Explanations */
+        .explanation-box {
+            display: none;
+            margin-top: 15px;
+            background: #f1f2f6;
+            padding: 14px;
+            border-radius: 12px;
+            border-left: 5px solid #6c5ce7;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        .exp-target {
+            background: #fff3bf;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            color: #d63031;
+        }
+
+        .locate-btn {
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 3px 0 #4b6584;
+        }
+
+        .locate-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 0 0;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 480px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 5px solid #ff758c;
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .submit-all-btn {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 900;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #00875a;
+            margin: 20px auto 0 auto;
+            display: block;
+            width: 100%;
+        }
+
+        .submit-all-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0;
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Header -->
+    <header>
+        <div class="author-tag">Giáo viên: Ms Lê Hằng English</div>
+        
+        <div class="timer-container">
+            <button class="timer-btn" id="start-timer-btn" onclick="toggleTimer()">BẮT ĐẦU TÍNH GIỜ LÀM BÀI ⏱️</button>
+            <div class="timer-display" id="timer-display">20:00</div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-weight: 800; font-size: 0.85rem;">TIẾN ĐỘ:</span>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <span id="progress-text" style="font-weight: 800; font-size: 0.85rem;">0%</span>
+        </div>
+    </header>
+
+    <!-- Main Content (Split Screen) -->
+    <div class="main-container">
+        
+        <!-- Left Pane: Reading Passage Tabs -->
+        <div class="pane" id="passage-pane">
+            
+            <div class="tab-nav">
+                <button class="tab-btn active" onclick="switchTab('pass1')">Passage 1 (Cloze Text)</button>
+                <button class="tab-btn" onclick="switchTab('pass2')">Passage 2 (Elvis Presley)</button>
+            </div>
+
+            <!-- PASSAGE 1 -->
+            <div class="tab-content active" id="pass1">
+                <h1 class="passage-title">HOBBIES & ACTIVITIES 🎨</h1>
+                
+                <div class="paragraph" id="p1_1">
+                    <strong>[Đoạn 1]</strong> Hobbies are activities for entertainment. Hobby can cost you almost nothing. Music is the most popular. For example, many people play the guitar for <strong>(16) ______</strong> in their free time. Sports provide other <strong>(17) ______</strong> hobbies. Cycling, running, tennis, table-tennis are the sports that millions of people play during their free time.
+                    <br><button class="translate-btn" onclick="toggleTranslation('t1_1')">Mở dịch đoạn này 🌟</button>
+                    <div class="translation-text" id="t1_1">Sở thích là những hoạt động giải trí. Sở thích có thể gần như không tốn của bạn khoản tiền nào. Âm nhạc là sở thích phổ biến nhất. Ví dụ, nhiều người chơi guitar cho vui vào thời gian rảnh. Thể thao mang lại những sở thích được yêu thích khác. Đạp xe, chạy bộ, quần vợt, bóng bàn là những môn thể thao mà hàng triệu người chơi trong thời gian rảnh rỗi.</div>
+                </div>
+
+                <div class="paragraph" id="p1_2">
+                    <strong>[Đoạn 2]</strong> Some people's coin collections are wonderful. There are still hundreds of <strong>(18) ______</strong> collections, such as bottle collections, seashell collections, butterfly collections, and so on.
+                    <br><button class="translate-btn" onclick="toggleTranslation('t1_2')">Mở dịch đoạn này 🌟</button>
+                    <div class="translation-text" id="t1_2">Bộ sưu tập tiền xu của một số người rất tuyệt vời. Vẫn còn hàng trăm bộ sưu tập khác, chẳng hạn như sưu tập chai lọ, sưu tập vỏ sò, sưu tập bướm, v.v.</div>
+                </div>
+
+                <div class="paragraph" id="p1_3">
+                    <strong>[Đoạn 3]</strong> For some people, a hobby is a favourite <strong>(19) ______</strong>, like chess. In chess, we need two or more people <strong>(20) ______</strong>.
+                    <br><button class="translate-btn" onclick="toggleTranslation('t1_3')">Mở dịch đoạn này 🌟</button>
+                    <div class="translation-text" id="t1_3">Đối với một số người, sở thích là một trò chơi yêu thích, như cờ vua. Trong môn cờ vua, chúng ta cần hai hoặc nhiều người hơn để chơi.</div>
+                </div>
+
+                <!-- Glossary 1 -->
+                <div class="glossary-section">
+                    <div class="glossary-title">📚 GLOSSARY (TỪ VỰNG PASSAGE 1)</div>
+                    <table class="glossary-table">
+                        <thead><tr><th>#</th><th>Từ vựng</th><th>Loại từ</th><th>Nghĩa tiếng Việt</th><th>Synonym / Đồng nghĩa</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>Entertainment</td><td>n</td><td>Sự giải trí</td><td>Recreation, amusement</td></tr>
+                            <tr><td>2</td><td>Free time</td><td>n phr</td><td>Thời gian rảnh</td><td>Leisure time, spare time</td></tr>
+                            <tr><td>3</td><td>Seashell</td><td>n</td><td>Vỏ sò</td><td>Sea shell</td></tr>
+                            <tr><td>4</td><td>Butterfly</td><td>n</td><td>Con bướm</td><td>Lepidopteran</td></tr>
+                            <tr><td>5</td><td>Chess</td><td>n</td><td>Trò chơi cờ vua</td><td>Board game</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PASSAGE 2 -->
+            <div class="tab-content" id="pass2">
+                <h1 class="passage-title">ELVIS PRESLEY 🎸</h1>
+                
+                <div class="paragraph" id="p2_1">
+                    <strong>[Đoạn 1]</strong> Do you love rock and roll music? A man named Elvis Presley helped create this kind of music. Elvis was born in Mississippi, but he was raised in Memphis Tennessee. He liked to sing growing up but never really did much of it. When he graduated from high school, he got a job driving a truck.
+                    <br><button class="translate-btn" onclick="toggleTranslation('t2_1')">Mở dịch đoạn này 🌟</button>
+                    <div class="translation-text" id="t2_1">Bạn có yêu thích nhạc rock and roll không? Một người đàn ông tên là Elvis Presley đã giúp tạo ra thể loại nhạc này. Elvis sinh ra ở Mississippi, nhưng lớn lên ở Memphis Tennessee. Khi lớn lên ông thích hát nhưng chưa bao giờ thực sự hát nhiều. Khi tốt nghiệp trung học, ông làm công việc lái xe tải.</div>
+                </div>
+
+                <div class="paragraph" id="p2_2">
+                    <strong>[Đoạn 2]</strong> One day in 1953, Elvis went to the Sun record Company. He wanted to record a song for his mother. The president of the company heard Elvis sing, and he was impressed. He offered a recording contract to Elvis. Fans across the country loved his singing as well.
+                    <br><button class="translate-btn" onclick="toggleTranslation('t2_2')">Mở dịch đoạn này 🌟</button>
+                    <div class="translation-text" id="t2_2">Một ngày nọ vào năm 1953, Elvis đến Công ty đĩa hát Sun. Ông muốn thu âm một bài hát cho mẹ mình. Chủ tịch công ty đã nghe Elvis hát và ông rất ấn tượng. Ông đã đề nghị một hợp đồng thu âm với Elvis. Người hâm mộ trên khắp cả nước cũng yêu thích giọng hát của ông.</div>
+                </div>
+
+                <div class="paragraph" id="p2_3">
+                    <strong>[Đoạn 3]</strong> Another company named RCA signed a recording contract with Elvis. By 1959, he had sold 21 million records. He was the world's most famous entertainer of his time.
+                    <br><button class="translate-btn" onclick="toggleTranslation('t2_3')">Mở dịch đoạn này 🌟</button>
+                    <div class="translation-text" id="t2_3">Một công ty khác tên là RCA đã ký hợp đồng thu âm với Elvis. Đến năm 1959, ông đã bán được 21 triệu đĩa hát. Ông là nghệ sĩ giải trí nổi tiếng nhất thế giới vào thời của mình.</div>
+                </div>
+
+                <!-- Glossary 2 -->
+                <div class="glossary-section">
+                    <div class="glossary-title">📚 GLOSSARY (TỪ VỰNG PASSAGE 2)</div>
+                    <table class="glossary-table">
+                        <thead><tr><th>#</th><th>Từ vựng</th><th>Loại từ</th><th>Nghĩa tiếng Việt</th><th>Synonym / Đồng nghĩa</th></tr></thead>
+                        <tbody>
+                            <tr><td>1</td><td>Rock and roll</td><td>n</td><td>Nhạc rock n roll</td><td>Genre of music</td></tr>
+                            <tr><td>2</td><td>Graduate</td><td>v</td><td>Tốt nghiệp</td><td>Complete school</td></tr>
+                            <tr><td>3</td><td>Impress</td><td>v</td><td>Gây ấn tượng</td><td>Awe, inspire</td></tr>
+                            <tr><td>4</td><td>Contract</td><td>n</td><td>Hợp đồng</td><td>Agreement, pact</td></tr>
+                            <tr><td>5</td><td>Entertainer</td><td>n</td><td>Nghệ sĩ giải trí</td><td>Performer, artist</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right Pane: Exercises -->
+        <div class="pane" id="exercise-pane">
+            <h2 style="color: #ff758c; margin-bottom: 15px; font-size: 1.2rem;">DANH SÁCH CÂU HỎI LÀM BÀI 📝</h2>
+            <div id="questions-list"></div>
+            <button class="submit-all-btn" onclick="submitExam()">NỘP BÀI THI 🚀</button>
+        </div>
+
+    </div>
+
+    <!-- Modal Results -->
+    <div class="modal" id="result-modal">
+        <div class="modal-content">
+            <h2 style="color: #ff758c; font-size: 2rem; margin-bottom: 10px;">KẾT QUẢ BÀI THI 🏆</h2>
+            <div style="font-size: 3.5rem; font-weight: 900; color: #00b894;" id="score-display">0/10</div>
+            <p id="feedback-text" style="font-size: 1.1rem; font-weight: 700; margin: 15px 0; color: #2d3436;"></p>
+            <button class="timer-btn" onclick="closeModal()">Xem lại chi tiết đáp án 🔍</button>
+        </div>
+    </div>
+
+    <script>
+        // Audio Synth
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } else {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(160, audioCtx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            }
+        }
+
+        // Tab Switching
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // All Questions Data (10 questions)
+        const allQuestions = [
+            // Passage 1 (Cloze Text)
+            { 
+                id: 'q16', passTab: 'pass1', paragraphId: 'p1_1', 
+                title: "16. For example, many people play the guitar for (16) ______ in their free time.", 
+                correct: "A. fun", 
+                options: ["A. fun", "B. funny", "C. funnies", "D. funniest"], 
+                exp: "1. ĐÁP ÁN: A. fun<br>2. ĐOẠN CHỨA ĐÁP ÁN: 'many people play the guitar for (16) ______ in their free time.'<br>3. PHÂN TÍCH CHUYÊN SÂU & DỊCH NGHĨA:<br>• <b>Cụm từ cố định (Collocation):</b> Ta có thành ngữ <b>FOR FUN</b> mang nghĩa là 'để giải trí, cho vui'.<br>• <b>Phân tích Ngữ pháp:</b> Sau giới từ 'for' ta cần một danh từ. 'Fun' là danh từ (niềm vui/trò vui). Các từ 'funny' (tính từ), 'funniest' (so sánh nhất của tính từ) đều không đi sau 'for' trong ngữ cảnh này.<br>• <b>Tạm dịch:</b> Nhiều người chơi guitar cho vui vào thời gian rảnh rỗi.<br>4. CỤM TỪ ĐỒNG NGHĨA: <span class='exp-target'>for fun = for entertainment, for pleasure</span>" 
+            },
+            { 
+                id: 'q17', passTab: 'pass1', paragraphId: 'p1_1', 
+                title: "17. Sports provide other (17) ______ hobbies.", 
+                correct: "C. favourite", 
+                options: ["A. strange", "B. normal", "C. favourite", "D. unusual"], 
+                exp: "1. ĐÁP ÁN: C. favourite<br>2. ĐOẠN CHỨA ĐÁP ÁN: 'Sports provide other (17) ______ hobbies.'<br>3. PHÂN TÍCH CHUYÊN SÂU & DỊCH NGHĨA:<br>• <b>Sự hợp lý về Ngữ nghĩa (Contextual Meaning):</b> Các môn thể thao phổ biến như đạp xe, chạy bộ, quần vợt... là những sở thích rất được ưa chuộng. Do đó tính từ 'favourite' (được yêu thích) là chuẩn xác nhất.<br>• <b>Loại trừ:</b> 'Strange' (kỳ lạ) hay 'unusual' (bất thường) hoàn toàn trái ngược với tính chất phổ biến của các môn thể thao được liệt kê phía sau.<br>• <b>Tạm dịch:</b> Thể thao mang lại những sở thích được yêu thích khác.<br>4. CỤM TỪ ĐỒNG NGHĨA: <span class='exp-target'>favourite = preferred, popular</span>" 
+            },
+            { 
+                id: 'q18', passTab: 'pass1', paragraphId: 'p1_2', 
+                title: "18. There are still hundreds of (18) ______ collections...", 
+                correct: "B. other", 
+                options: ["A. another", "B. other", "C. others", "D. the other"], 
+                exp: "1. ĐÁP ÁN: B. other<br>2. ĐOẠN CHỨA ĐÁP ÁN: 'There are still hundreds of (18) ______ collections...'<br>3. PHÂN TÍCH CHUYÊN SÂU & DỊCH NGHĨA:<br>• <b>Quy tắc Lựa chọn Lượng từ:</b> Theo sau khoảng trống là danh từ số nhiều <i>'collections'</i>. Quy tắc ngữ pháp quy định: <b>OTHER + Danh từ số nhiều / không đếm được</b>.<br>• <b>Phân biệt:</b> 'Another' + Danh từ số ít; 'Others' đứng một mình làm đại từ (không đi kèm danh từ ngay đằng sau).<br>• <b>Tạm dịch:</b> Vẫn còn hàng trăm bộ sưu tập khác...<br>4. CỤM TỪ ĐỒNG NGHĨA: <span class='exp-target'>other = additional, additional kinds of</span>" 
+            },
+            { 
+                id: 'q19', passTab: 'pass1', paragraphId: 'p1_3', 
+                title: "19. For some people, a hobby is a favourite (19) ______, like chess.", 
+                correct: "B. game", 
+                options: ["A. exercise", "B. game", "C. interest", "D. sports"], 
+                exp: "1. ĐÁP ÁN: B. game<br>2. ĐOẠN CHỨA ĐÁP ÁN: '...a hobby is a favourite (19) ______, like chess.'<br>3. PHÂN TÍCH CHUYÊN SÂU & DỊCH NGHĨA:<br>• <b>Đối chiếu Từ vựng theo Bối cảnh:</b> Cờ vua ('chess') là một trò chơi trí tuệ trên bàn cờ (board game). Do đó danh từ <b>GAME</b> là lựa chọn chính xác nhất để đại diện cho 'chess'.<br>• <b>Tạm dịch:</b> Đối với một số người, sở thích là một trò chơi yêu thích, như cờ vua.<br>4. CỤM TỪ ĐỒNG NGHĨA: <span class='exp-target'>game = pastime, match, competition</span>" 
+            },
+            { 
+                id: 'q20', passTab: 'pass1', paragraphId: 'p1_3', 
+                title: "20. In chess, we need two or more people (20) ______.", 
+                correct: "B. to play", 
+                options: ["A. play", "B. to play", "C. playing", "D. to playing"], 
+                exp: "1. ĐÁP ÁN: B. to play<br>2. ĐOẠN CHỨA ĐÁP ÁN: 'In chess, we need two or more people (20) ______.'<br>3. PHÂN TÍCH CHUYÊN SÂU & DỊCH NGHĨA:<br>• <b>Cấu trúc Ngữ pháp Động từ:</b> Ta có cấu trúc: <b>NEED + Somebody/Something + TO V (Infinitive)</b> chỉ mục đích (cần ai/cái gì để làm gì).<br>• <b>Tạm dịch:</b> Trong môn cờ vua, chúng ta cần hai hoặc nhiều người hơn để chơi.<br>4. CỤM TỪ ĐỒNG NGHĨA: <span class='exp-target'>need people to play = require players to participate</span>" 
+            },
+
+            // Passage 2 (Elvis Presley)
+            { 
+                id: 'q21', passTab: 'pass2', paragraphId: 'p2_1', 
+                title: "21. Elvis Presley contributed to creating ______.", 
+                correct: "A. a kind of music", 
+                options: ["A. a kind of music", "B. a hairstyle", "C. musical instrument", "D. a means of transport"], 
+                exp: "1. ĐÁP ÁN: A. a kind of music<br>2. ĐOẠN CHỨA ĐÁP ÁN: 'Elvis Presley helped create this kind of music.'<br>3. PHÂN TÍCH CHUYÊN SÂU & DỊCH NGHĨA:<br>• <b>Đối chiếu Dẫn chứng Trực tiếp:</b> Bài đọc mở đầu bằng câu hỏi về 'rock and roll music', sau đó khẳng định Elvis Presley đã giúp tạo ra thể loại nhạc này ('this kind of music').<br>• <b>Từ đồng nghĩa:</b> 'contributed to creating' = 'helped create'.<br>• <b>Tạm dịch:</b> Elvis Presley đã góp phần tạo ra một thể loại âm nhạc.<br>4. CỤM TỪ ĐỒNG NGHĨA: <span class='exp-target'>helped create = contributed to creating</span>" 
+            },
+            { 
+                id: 'q22', passTab: 'pass2', paragraphId: 'p2_1', 
+                title: "22. His first job after finishing school is ______.", 
+                correct: "B. truck driver", 
+                options: ["A. a singer", "B. truck driver", "C. a guitarist", "D. with a record company"], 
+                exp: "1. ĐÁP ÁN: B. truck driver<br>2. ĐOẠN CHỨA ĐÁP ÁN: 'When he graduated from high school, he got a job driving a truck.'<br>3. PHÂN TÍCH CHUYÊN SÂU & DỊCH NGHĨA:<br>• <b>Đối chiếu Chi tiết Văn bản:</b> Dẫn chứng ghi rõ khi tốt nghiệp trung học ('graduated from high school' = 'finishing school'), công việc ông nhận được là lái xe tải ('driving a truck' $\rightarrow$ 'truck driver').<br>• <b>Tạm dịch:</b> Công việc đầu tiên của ông sau khi học xong là tài xế lái xe tải.<br>4. CỤM TỪ ĐỒNG NGHĨA: <span class='exp-target'>graduated from high school = finishing school</span>" 
+            },
+            { 
+                id: 'q23', passTab: 'pass2', paragraphId: 'p2_2', 
+                title: "23. The first record of Elvis is for ______.", 
+                correct: "D. his mother", 
+                options: ["A. the president of the Sun Record Company", "B. his fans", "C. the president of RCA", "D. his mother"], 
+                exp: "1. ĐÁP ÁN: D. his mother<br>2. ĐOẠN CHỨA ĐÁP ÁN: 'He wanted to record a song for his mother.'<br>3. PHÂN TÍCH CHUYÊN SÂU & DỊCH NGHĨA:<br>• <b>Trích xuất Dẫn chứng Tương ứng:</b> Khi Elvis tới Công ty đĩa hát Sun lần đầu tiên năm 1953, mục đích của ông là thu âm một bài hát dành tặng mẹ mình ('for his mother').<br>• <b>Tạm dịch:</b> Đĩa hát đầu tiên của Elvis là dành cho mẹ của ông.<br>4. CỤM TỪ ĐỒNG NGHĨA: <span class='exp-target'>record a song for = create a record for</span>" 
+            },
+            { 
+                id: 'q24', passTab: 'pass2', paragraphId: 'p2_3', 
+                title: "24. After six years since his first song, Elvis could sell ______.", 
+                correct: "A. more than 20 million records", 
+                options: ["A. more than 20 million records", "B. nearly 20 million records", "C. hundreds of records", "D. thousands of records"], 
+                exp: "1. ĐÁP ÁN: A. more than 20 million records<br>2. ĐOẠN CHỨA ĐÁP ÁN: 'By 1959, he had sold 21 million records.'<br>3. PHÂN TÍCH CHUYÊN SÂU & DỊCH NGHĨA:<br>• <b>Suy luận Mốc Thời gian & Số liệu:</b> Thu âm bài hát đầu tiên năm 1953. 6 năm sau là năm 1959 ($1953 + 6 = 1959$). Đến năm 1959, ông bán được 21 triệu đĩa hát ('21 million records'). 21 triệu chính là 'nhiều hơn 20 triệu' (more than 20 million).<br>• <b>Tạm dịch:</b> Sau 6 năm kể từ bài hát đầu tiên, Elvis đã có thể bán được hơn 20 triệu đĩa hát.<br>4. CỤM TỪ ĐỒNG NGHĨA: <span class='exp-target'>21 million = more than 20 million</span>" 
+            },
+            { 
+                id: 'q25', passTab: 'pass2', paragraphId: 'p2_1', 
+                title: "25. Which of the following is NOT a fact about Elvis Presley?", 
+                correct: "C. He did a lot of singing when he was at high school", 
+                options: ["A. He enjoyed singing", "B. He grew up in Tennessee", "C. He did a lot of singing when he was at high school", "D. The president of a record company was impressed with his singing"], 
+                exp: "1. ĐÁP ÁN: C. He did a lot of singing when he was at high school<br>2. ĐOẠN CHỨA ĐÁP ÁN: 'He liked to sing growing up but never really did much of it.'<br>3. PHÂN TÍCH CHUYÊN SÂU & DỊCH NGHĨA:<br>• <b>Phân tích Loại trừ Đáp án Sai thực tế:</b> Văn bản nêu rõ khi lớn lên ông thích hát nhưng 'chưa bao giờ thực sự hát nhiều' (never really did much of it). Điều này trái ngược hoàn toàn với đáp án C phát biểu rằng ông 'đã hát rất nhiều khi còn học trung học'. do đó C là thông tin KHÔNG ĐÚNG.<br>• <b>Tạm dịch:</b> Phát biểu nào sau đây KHÔNG PHẢI là sự thật về Elvis Presley? $\rightarrow$ Ông ấy đã hát rất nhiều khi học trung học.<br>4. CỤM TỪ ĐỒNG NGHĨA: <span class='exp-target'>never really did much of it = did not do a lot of singing</span>" 
+            }
+        ];
+
+        let answeredQuestions = new Set();
+        let userScores = {};
+
+        function updateProgress() {
+            let count = answeredQuestions.size;
+            let percentage = Math.round((count / allQuestions.length) * 100);
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            document.getElementById('progress-text').innerText = percentage + '%';
+        }
+
+        // Timer Logic
+        let timerInterval = null;
+        let timeLeft = 20 * 60;
+        let timerRunning = false;
+
+        function toggleTimer() {
+            const btn = document.getElementById('start-timer-btn');
+            if (!timerRunning) {
+                timerRunning = true;
+                btn.innerText = "TẠM DƯNG ⏸️";
+                btn.style.background = "linear-gradient(135deg, #fdcb6e, #e17055)";
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    let mins = Math.floor(timeLeft / 60);
+                    let secs = timeLeft % 60;
+                    document.getElementById('timer-display').innerText = 
+                        `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        alert("Đã hết giờ làm bài, vui lòng nộp bài nhé!");
+                        disableAllInputs();
+                    }
+                }, 1000);
+            } else {
+                timerRunning = false;
+                clearInterval(timerInterval);
+                btn.innerText = "TIẾP TỤC ▶️";
+                btn.style.background = "linear-gradient(135deg, #ff758c, #ff7eb3)";
+            }
+        }
+
+        function disableAllInputs() {
+            document.querySelectorAll('.option-btn, button.submit-all-btn').forEach(el => el.disabled = true);
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questions-list');
+            container.innerHTML = '';
+
+            allQuestions.forEach((q) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `${q.id}-card`;
+
+                let optionsHTML = '';
+                let shuffledOptions = shuffleArray([...q.options]);
+
+                shuffledOptions.forEach(opt => {
+                    optionsHTML += `<button class="option-btn" onclick="selectOption('${q.id}', this, '${opt === q.correct}', '${q.correct}', '${q.passTab}', '${q.paragraphId}')">${opt}</button>`;
+                });
+
+                card.innerHTML = `
+                    <div class="question-title">${q.title}</div>
+                    <div class="options-group" id="${q.id}-options">
+                        ${optionsHTML}
+                    </div>
+                    <div class="explanation-box" id="${q.id}-exp">
+                        ${q.exp}
+                        <br><button class="locate-btn" onclick="scrollToPassage('${q.passTab}', '${q.paragraphId}')">📍 Đội vị trí dẫn chứng trong bài đọc</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function selectOption(qId, btn, isCorrect, correctText, passTab, paragraphId) {
+            const buttons = document.querySelectorAll(`#${qId}-options .option-btn`);
+            buttons.forEach(b => b.disabled = true);
+
+            if (isCorrect === 'true') {
+                btn.classList.add('correct');
+                playSound('correct');
+                triggerConfetti();
+                userScores[qId] = true;
+            } else {
+                btn.classList.add('wrong');
+                playSound('wrong');
+                buttons.forEach(b => {
+                    if (b.innerText === correctText) b.classList.add('correct');
+                });
+                userScores[qId] = false;
+            }
+
+            document.getElementById(`${qId}-exp`).style.display = 'block';
+            answeredQuestions.add(qId);
+            updateProgress();
+        }
+
+        function scrollToPassage(passTab, paragraphId) {
+            switchTab(passTab);
+
+            setTimeout(() => {
+                const el = document.getElementById(paragraphId);
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    let origColor = el.style.backgroundColor;
+                    el.style.backgroundColor = '#fff3bf';
+                    setTimeout(() => {
+                        el.style.backgroundColor = origColor || '#fff';
+                    }, 2000);
+                }
+            }, 100);
+        }
+
+        function toggleTranslation(id) {
+            const el = document.getElementById(id);
+            el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+        }
+
+        function triggerConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            let pieces = [];
+            let numberOfPieces = 60;
+            let colors = ['#ff758c', '#00cec9', '#ffeaa7', '#6c5ce7', '#00b894'];
+
+            for (let i = 0; i < numberOfPieces; i++) {
+                pieces.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 10 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speed: Math.random() * 5 + 2
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach((p) => {
+                    p.y += p.speed;
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(p.x, p.y, p.size, p.size);
+                });
+                if (pieces.some(p => p.y < canvas.height)) {
+                    requestAnimationFrame(animate);
+                }
+            }
+            animate();
+        }
+
+        function submitExam() {
+            let score = 0;
+            for (let key in userScores) {
+                if (userScores[key] === true) score++;
+            }
+
+            document.getElementById('score-display').innerText = `${score}/${allQuestions.length}`;
+            
+            let feedback = "";
+            if (score === allQuestions.length) {
+                feedback = "🌟 THIÊN TÀI XUẤT SẮC! Bạn đạt điểm tuyệt đối 10/10 bài thi Đọc hiểu!";
+            } else if (score >= 7) {
+                feedback = "👏 Làm tốt lắm! Bạn nắm kiến thức đọc hiểu rất vững vàng!";
+            } else {
+                feedback = "💪 Cố lên nhé! Hãy đọc kỹ lại giải thích chi tiết bên dưới để rút kinh nghiệm nhé!";
+            }
+
+            document.getElementById('feedback-text').innerText = feedback;
+            document.getElementById('result-modal').style.display = 'flex';
+            triggerConfetti();
+        }
+
+        function closeModal() {
+            document.getElementById('result-modal').style.display = 'none';
+        }
+
+        // Automatic Text Highlighting on Selection
+        document.addEventListener('mouseup', function () {
+            let selection = window.getSelection();
+            if (!selection.isCollapsed) {
+                let range = selection.getRangeAt(0);
+                let selectedText = selection.toString().trim();
+                
+                if (selectedText.length > 0) {
+                    let span = document.createElement('span');
+                    span.className = 'highlighted';
+                    try {
+                        range.surroundContents(span);
+                    } catch(e) {
+                        console.log("Highlight wrap bypass");
+                    }
+                }
+            }
+        });
+
+        window.onload = () => {
+            renderQuestions();
+        };
+    </script>
+</body>
+</html>
